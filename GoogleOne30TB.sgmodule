@@ -1,0 +1,9 @@
+#!name=Google One 30TB SKU 替换
+#!desc=将 one.google.com/ai 响应正文中的 30TB AI Pro 源 SKU 替换为 com.google.one.30tb.m
+#!requirement=CORE_VERSION>=20
+
+[Body Rewrite]
+http-response ^https://one\.google\.com/(?:u/\d+/)?ai(?:[/?].*)?$ (?<![A-Za-z0-9_.-])(?:g1\.ios|com\.google\.(?:one|gemini))\.30tb\.ai\.pro\.m(?![A-Za-z0-9_.-]) com.google.one.30tb.m
+
+[MITM]
+hostname = %APPEND% one.google.com
