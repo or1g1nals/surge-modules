@@ -1,0 +1,9 @@
+#!name=Google One 30TB SKU 替换（Google App）
+#!desc=将 one.google.com 订阅页响应中的 30TB AI Pro 源 SKU 替换为 com.google.GoogleMobile.30tb.m（对应 Google App 内购商品，请勿与 Google One App 版同时开启）
+#!requirement=CORE_VERSION>=20
+
+[Body Rewrite]
+http-response ^https://one\.google\.com/(?:u/\d+/)?(?:ai|plans|subscribe|upsell|about/plans)(?:[/?].*)?$ (?<![A-Za-z0-9_.-])(?:g1\.ios|com\.google\.(?:one|gemini|GoogleMobile))\.30tb\.ai\.pro\.m(?![A-Za-z0-9_.-]) com.google.GoogleMobile.30tb.m
+
+[MITM]
+hostname = %APPEND% one.google.com
