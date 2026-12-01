@@ -1,9 +1,9 @@
-#!name=Google One 30TB SKU 替换
-#!desc=将 one.google.com/ai 响应正文中的 30TB AI Pro 源 SKU 替换为 com.google.one.30tb.m
+#!name=Google One 30TB SKU 替换（Google One App）
+#!desc=将 one.google.com 订阅页响应中的 30TB AI Pro 源 SKU 替换为 com.google.one.30tb.m（对应 Google One App 内购商品，请勿与 Google App 版同时开启）
 #!requirement=CORE_VERSION>=20
 
 [Body Rewrite]
-http-response ^https://one\.google\.com/(?:u/\d+/)?ai(?:[/?].*)?$ (?<![A-Za-z0-9_.-])(?:g1\.ios|com\.google\.(?:one|gemini))\.30tb\.ai\.pro\.m(?![A-Za-z0-9_.-]) com.google.one.30tb.m
+http-response ^https://one\.google\.com/(?:u/\d+/)?(?:ai|plans|subscribe|upsell|about/plans)(?:[/?].*)?$ (?<![A-Za-z0-9_.-])(?:g1\.ios|com\.google\.(?:one|gemini|GoogleMobile))\.30tb\.ai\.pro\.m(?![A-Za-z0-9_.-]) com.google.one.30tb.m
 
 [MITM]
 hostname = %APPEND% one.google.com
